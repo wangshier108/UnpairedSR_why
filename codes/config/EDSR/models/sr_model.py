@@ -21,7 +21,7 @@ class SRModel(BaseModel):
         self.network_names = ["netSR"]
         self.networks = {}
 
-        self.loss_names = ["sr_adv", "sr_pix", "sr_percep"]
+        self.loss_names = ["sr_adv", "sr_pix", "sr_percep", "sr_pix_sr"]
         self.loss_weights = {}
         self.losses = {}
         self.optimizers = {}

@@ -30,6 +30,48 @@ class DataLoaderX(DataLoader):
     def __iter__(self):
         return BackgroundGenerator(super().__iter__())
 
+# def create_dataloader(dataset, dataset_opt, dist=False):
+#     phase = dataset_opt["phase"]
+#     if phase == "train":
+#         num_workers = dataset_opt["workers_per_gpu"]
+#         batch_size = dataset_opt["imgs_per_gpu"]
+#         if dist:
+#             rank = torch.distributed.get_rank()
+#             world_size = torch.distributed.get_world_size()
+#             sampler = torch.utils.data.DistributedSampler(
+#                 dataset, shuffle=True, drop_last=True, rank=rank, world_size=world_size
+#             )
+#         else:
+#             rank = 0
+#             world_size = 1
+#             sampler = None
+#         return DataLoaderX(
+#             dataset,
+#             batch_size=batch_size,
+#             shuffle=(sampler is None),
+#             num_workers=num_workers,
+#             worker_init_fn=partial(worker_init_fn, num_workers=num_workers, rank=rank, seed=rank),
+#             sampler=sampler,
+#             drop_last=True,
+#             pin_memory=False,
+# #            prefetch_factor=4
+#         )
+#     else:
+#         if dist:
+#             rank = torch.distributed.get_rank()
+#             world_size = torch.distributed.get_world_size()
+#             indices = list(range(rank, len(dataset), world_size))
+#             dataset = torch.utils.data.Subset(dataset, indices)
+
+#         return DataLoaderX(
+#             dataset,
+#             batch_size=1,
+#             shuffle=False,
+#             num_workers=0,
+#             sampler=None,
+#             drop_last=True,
+#             pin_memory=True,
+#         )
 def create_dataloader(dataset, dataset_opt, dist=False):
     phase = dataset_opt["phase"]
     if phase == "train":
@@ -37,39 +79,57 @@ def create_dataloader(dataset, dataset_opt, dist=False):
         batch_size = dataset_opt["imgs_per_gpu"]
         if dist:
             rank = torch.distributed.get_rank()
-            world_size = torch.distributed.get_world_size()
+            # 关键修改1：移除world_size，改用num_replicas（DistributedSampler的标准参数）
+            num_replicas = torch.distributed.get_world_size()
             sampler = torch.utils.data.DistributedSampler(
-                dataset, shuffle=True, drop_last=True, rank=rank, world_size=world_size
+                dataset, 
+                shuffle=True, 
+                drop_last=True, 
+                rank=rank, 
+                num_replicas=num_replicas  # 替换world_size为num_replicas
             )
         else:
             rank = 0
-            world_size = 1
+            num_replicas = 1
             sampler = None
         return DataLoaderX(
             dataset,
             batch_size=batch_size,
-            shuffle=(sampler is None),
+            shuffle=(sampler is None),  # 分布式时由sampler负责shuffle，这里必须为False
             num_workers=num_workers,
             worker_init_fn=partial(worker_init_fn, num_workers=num_workers, rank=rank, seed=rank),
             sampler=sampler,
             drop_last=True,
             pin_memory=False,
-#            prefetch_factor=4
+            # prefetch_factor=4  # 如需启用请确保PyTorch版本>=1.9.0
         )
     else:
         if dist:
+            # 关键修改2：验证阶段分布式数据划分的更鲁棒写法（兼容标准流程）
             rank = torch.distributed.get_rank()
-            world_size = torch.distributed.get_world_size()
-            indices = list(range(rank, len(dataset), world_size))
-            dataset = torch.utils.data.Subset(dataset, indices)
+            num_replicas = torch.distributed.get_world_size()
+            # 方式1：推荐用DistributedSampler（更标准）
+            sampler = torch.utils.data.DistributedSampler(
+                dataset,
+                num_replicas=num_replicas,
+                rank=rank,
+                shuffle=False,  # 验证阶段不洗牌
+                drop_last=False
+            )
+            # 方式2：保留原Subset逻辑（二选一即可，注释掉方式1/2其一）
+            # indices = list(range(rank, len(dataset), num_replicas))
+            # dataset = Subset(dataset, indices)
+            # sampler = None
+        else:
+            sampler = None
 
         return DataLoaderX(
             dataset,
             batch_size=1,
             shuffle=False,
             num_workers=0,
-            sampler=None,
-            drop_last=True,
+            sampler=sampler,  # 分布式时传入sampler
+            drop_last=False,  # 验证阶段不建议drop_last，避免数据丢失
             pin_memory=True,
         )
 

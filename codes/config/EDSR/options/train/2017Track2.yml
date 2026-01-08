@@ -1,0 +1,87 @@
+  #### general settings
+  name: 2017Track2_edsr_baseline
+  use_tb_logger: false
+  model: SRModel
+  scale: 4
+  gpu_ids: [0,1,2,3]
+  metrics: [psnr, ssim, lpips]
+
+  #### datasets
+  datasets:
+    train:
+      name: DIV2K
+      mode: PairedDataset
+      data_type: lmdb
+      color: RGB
+      ratios: [200, 200]
+
+      dataroot_tgt: /data/hanying/training/half_hr.lmdb
+      dataroot_src: /data/hanying/training/ntire2017/track2/sr/x4_half.lmdb
+
+      use_shuffle: true
+      workers_per_gpu: 4  # per GPU
+      imgs_per_gpu: 32
+      tgt_size: 128
+      src_size: 32
+      use_flip: true
+      use_rot: true
+
+    val:
+      name: 2017Track2_mini
+      mode: PairedDataset
+      data_type: lmdb
+      color: RGB
+
+      dataroot_src: /data/hanying/valation/ntire2017/track2/x4_valation.lmdb
+      dataroot_tgt: /data/hanying/valation/valation_hr.lmdb
+
+  #### network structures
+  networks:
+    netSR:
+      which_network: EDSR
+      setting:
+        nf: 64
+        nb: 16
+        res_scale: 1
+        upscale: 4
+      pretrain: 
+        path: ~
+        strict_load: true
+
+  #### training settings: learning rate scheme, loss
+  train:
+    resume_state: ~
+    D_ratio: 1
+    max_grad_norm: 50
+    buffer_size: 0
+
+    optim_sr: true
+    optim_deg: true
+
+    losses:
+      sr_pix: 
+        type: L1Loss
+        weight: 1.0
+
+    optimizers:
+      default:
+        type: Adam
+        lr: !!float 2e-4
+      netSR: ~
+    
+    niter: 200000
+    warmup_iter: -1  # no warm up
+
+    schedulers:
+      default:
+        type: MultiStepRestartLR
+        milestones: [50000, 100000, 150000]
+        gamma: 0.5
+    
+    manual_seed: 0
+    val_freq: !!float 5e3
+
+  #### logger
+  logger:
+    print_freq: 100
+    save_checkpoint_freq: !!float 5e2

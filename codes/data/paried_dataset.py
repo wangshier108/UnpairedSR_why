@@ -79,6 +79,8 @@ class PairedDataset(data.Dataset):
 
         # get src image
         src_path = self.src_paths[index]
+        # print("why tgt_path:", tgt_path)
+        # print("why src_path:", src_path)
         if self.opt["data_type"] == "lmdb":
             resolution = [int(s) for s in self.src_sizes[index].split("_")]
         else:
