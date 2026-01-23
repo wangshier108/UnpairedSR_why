@@ -16,7 +16,7 @@ datasets:
     mode: UnPairedDataset
     data_type: lmdb
     color: RGB
-    dataroot_src: /data/hanying/training/ntire2017/track2/sr/x4_half.lmdb
+    dataroot_src: /data/hanying/training/ntire2017/track2/deg/deg_x4.lmdb
     dataroot_tgt: /data/hanying/training/half_hr.lmdb
     use_shuffle: true
     workers_per_gpu: 4

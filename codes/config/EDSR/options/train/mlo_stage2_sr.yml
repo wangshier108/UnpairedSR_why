@@ -59,7 +59,7 @@ networks:
 
 #### training settings (needed for SRModel construction)
 train:
-  resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/ckpt_100.pt
+  resume_state: ~
   D_ratio: 1
   max_grad_norm: 50
   buffer_size: 0
