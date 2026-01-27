@@ -50,7 +50,7 @@
 
   #### training settings: learning rate scheme, loss
   train:
-    resume_state: ~
+    resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2017Track2_edsr_baseline/training_state/61500.state
     D_ratio: 1
     max_grad_norm: 50
     buffer_size: 0
