@@ -106,6 +106,8 @@ class BaseModel:
             default_optim = optim_opts.pop("default")
 
         defined_optimizer_names = list(optim_opts.keys())
+        print("why defined_optimizer_names:", defined_optimizer_names)
+        print("why self.networks.keys():", self.networks.keys())
         assert set(defined_optimizer_names).issubset(self.networks.keys())
 
         for name in defined_optimizer_names:

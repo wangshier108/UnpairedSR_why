@@ -1,5 +1,5 @@
 #### general settings
-name: 2017Track2
+name: 2017Track2_edsr_baseline
 use_tb_logger: false
 model: SRModel
 scale: 4
@@ -12,8 +12,8 @@ datasets:
     name: 2017Track1
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /data/hanying/valation/ntire2017/track2/x4_valation.lmdb
-    dataroot_tgt: /data/hanying/valation/valation_hr.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
   # test5:
   #   name: 2020Track1
   #   mode: PairedDataset
@@ -31,5 +31,6 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_2000.pt
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2017Track2_edsr_baseline/models/200000_netSR.pth
+      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_2000.pt
       strict_load: true

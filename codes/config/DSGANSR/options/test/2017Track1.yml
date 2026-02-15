@@ -12,8 +12,8 @@ datasets:
     name: 2017Track1
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
   # test2:
   #   name: 2018Track2
   #   mode: PairedDataset
@@ -41,7 +41,7 @@ datasets:
 
 #### network structures
 networks:
-  Encoder:
+  netDeg:
     which_network: Translator
     setting:
       nb: 16
@@ -49,10 +49,10 @@ networks:
       scale: 0.25
       zero_tail: true
     pretrain: 
-      path: log/2017Track1_deg/models/200000_Encoder.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/DSGANSR/2017Track2_deg/models/latest_netDeg.pth
       strict_load: true
 
-  Decoder:
+  netSR:
     which_network: EDSR
     setting:
       nf: 64
@@ -61,6 +61,6 @@ networks:
       upscale: 4
     pretrain: 
       # path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
-      path: log/2017Track1/models/latest_Decoder.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/DSGANSR/2017Track2/models/latest_netSR.pth
       strict_load: true
   

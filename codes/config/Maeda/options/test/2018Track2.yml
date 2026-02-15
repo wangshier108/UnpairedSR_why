@@ -18,8 +18,8 @@ datasets:
     name: 2018Track2
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/valid.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_mild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
   # test3:
   #   name: 2018Track3
   #   mode: PairedDataset
@@ -49,7 +49,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: log/2018Track2/models/latest_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2018Track2/models/latest_netSR.pth
       strict_load: true
 
   netG1:
@@ -60,5 +60,5 @@ networks:
       zero_tail: true
       scale: 1
     pretrain: 
-      path: log/2018Track2/models/latest_netG1.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2018Track2/models/latest_netG1.pth
       strict_load: true

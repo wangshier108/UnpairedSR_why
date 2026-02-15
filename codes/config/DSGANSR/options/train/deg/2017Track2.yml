@@ -3,7 +3,7 @@ name: 2017Track2_deg
 use_tb_logger: false
 model: DegSRModel
 scale: 4
-gpu_ids: [5]
+gpu_ids: [0,1,2,3]
 metrics: [psnr, ssim, lpips]
 
 #### datasets
@@ -15,8 +15,8 @@ datasets:
     color: RGB
     ratios: [200, 200]
 
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_train/HR/x4_half.lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/train_LR/x4_half.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2017/track2/deg/deg_x4.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
 
     use_shuffle: true
     workers_per_gpu: 4  # per GPU
@@ -32,8 +32,8 @@ datasets:
     data_type: lmdb
     color: RGB
 
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4_mini.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4_mini.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
 #### network structures
 networks:
@@ -45,7 +45,7 @@ networks:
       scale: 0.25
       zero_tail: true
     pretrain: 
-      path: log/2017Track1/models/195000_netDeg.pth
+      path: ~
       strict_load: true
 
   netSR:
@@ -56,7 +56,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
+      path: ~
       strict_load: true
 
   netD1:
@@ -72,13 +72,13 @@ networks:
   
 #### training settings: learning rate scheme, loss
 train:
-  resume_state: ~
+  resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/DSGANSR/2017Track2_deg/training_state/146000.state
   D_ratio: 1
   max_grad_norm: 50
   buffer_size: 0
 
   optim_deg: true
-  optim_deg: false
+  optim_sr: false
 
   losses:
     color: 
@@ -120,7 +120,7 @@ train:
       weight: 1.0
 
   optimizers:
-    deafault:
+    default:
       type: Adam
       lr: !!float 2e-4  
     netDeg: ~
@@ -142,5 +142,5 @@ train:
 #### logger
 logger:
   print_freq: 100
-  save_checkpoint_freq: !!float 5e3
+  save_checkpoint_freq: !!float 1e3
   

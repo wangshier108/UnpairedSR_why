@@ -3,7 +3,7 @@ name: CinGAN2018Track4
 use_tb_logger: false
 model: CinGANModel
 scale: 4
-gpu_ids: [1]
+gpu_ids: [0,1,2,3]
 metrics: [psnr, ssim, lpips]
 
 #### datasets
@@ -15,9 +15,9 @@ datasets:
     color: RGB
     ratios: [200, 50]
 
-    dataroot_ref_tgt: /home/lzx/SRDatasets/DIV2K_train/HR/x4.lmdb
-    dataroot_ref_src: /home/lzx/SRDatasets/DIV2K_train/BicLR/x4.lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track4/x4.lmdb
+    dataroot_ref_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb 
+    dataroot_ref_src: /home/liuxb/hanying/data/training/bicubic0_400.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2018/track4/sr_lr_wild.lmdb
 
     use_shuffle: true
     workers_per_gpu: 8  # per GPU
@@ -33,8 +33,8 @@ datasets:
     data_type: lmdb
     color: RGB
 
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track4/valid_mini.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4_mini.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_wild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
 #### network structures
 # netSR:
@@ -58,7 +58,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain:
-      path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
+      path: ~
       strict_load: true
 
   netD2:
@@ -70,7 +70,7 @@ networks:
       stride: 1
     pretrain:
       path: ~
-      strict_load: log/Trans2018Track4/models/latest_netD2.pth
+      strict_load: true
     
   #### network structures  
   netG1:
@@ -81,7 +81,7 @@ networks:
       zero_tail: true
       scale: 1
     pretrain:
-      path: log/Trans2018Track4/models/latest_netG1.pth
+      path: ~
       strict_load: true
 
   netD1:
@@ -92,7 +92,7 @@ networks:
       nb: 3
       stride: 1
     pretrain:
-      path: log/Trans2018Track4/models/latest_netD1.pth
+      path: ~
       strict_load: true
 
   netG2:
@@ -103,7 +103,7 @@ networks:
       zero_tail: true
       scale: 1
     pretrain:
-      path: log/Trans2018Track4/models/latest_netG2.pth
+      path: ~
       strict_load: true
 
   netG3:
@@ -119,7 +119,7 @@ networks:
 
 #### training settings: learning rate scheme, loss
 train:
-  resume_state: ~
+  resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/CinGAN/CinGAN2018Track4/training_state/170000.state
   max_grad_norm: 50
   buffer_size: 16
 
@@ -183,4 +183,4 @@ train:
 #### logger
 logger:
   print_freq: 100
-  save_checkpoint_freq: !!float 5e3
+  save_checkpoint_freq: !!float 1e3

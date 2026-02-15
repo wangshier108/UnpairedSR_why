@@ -15,8 +15,8 @@
       color: RGB
       ratios: [200, 200]
 
-      dataroot_tgt: /data/hanying/training/half_hr.lmdb
-      dataroot_src: /data/hanying/training/ntire2017/track2/sr/x4_half.lmdb
+      dataroot_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
+      dataroot_src: /home/liuxb/hanying/data/training/ntire2017/track2/sr/x4_half.lmdb
 
       use_shuffle: true
       workers_per_gpu: 4  # per GPU
@@ -32,8 +32,8 @@
       data_type: lmdb
       color: RGB
 
-      dataroot_src: /data/hanying/valation/ntire2017/track2/x4_valation.lmdb
-      dataroot_tgt: /data/hanying/valation/valation_hr.lmdb
+      dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+      dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
   #### network structures
   networks:
@@ -50,7 +50,7 @@
 
   #### training settings: learning rate scheme, loss
   train:
-    resume_state: ~
+    resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2017Track2_edsr_baseline/training_state/183500.state
     D_ratio: 1
     max_grad_norm: 50
     buffer_size: 0

@@ -1,9 +1,9 @@
 #### general settings
-name: Bicubic_2018Track2_2018Track4
+name: Bicubic_2018Track2
 use_tb_logger: false
 model: SRModel
 scale: 4
-gpu_ids: [5]
+gpu_ids: [0,1,2,3]
 
 metrics: [best_psnr, best_ssim, lpips, niqe, piqe, brisque] 
 
@@ -12,14 +12,14 @@ datasets:
     name: 2018Track2
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/valid.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
-  test2:
-    name: 2018Track4
-    mode: PairedDataset
-    data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track4/valid.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_mild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
+  # test2:
+  #   name: 2018Track4
+  #   mode: PairedDataset
+  #   data_type: lmdb
+  #   dataroot_src: /data/hanying/valation/ntire2018/val_lr_wild.lmdb
+  #   dataroot_tgt: /data/hanying/valation/valation_hr.lmdb
 
 #### network structures
 networks:
@@ -31,5 +31,5 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2018Track2_edsr_baseline/models/200000_netSR.pth
       strict_load: true

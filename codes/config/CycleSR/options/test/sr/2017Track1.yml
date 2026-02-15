@@ -1,19 +1,19 @@
 #### general settings
-name: 2017Track1
+name: 2017Track2
 use_tb_logger: false
 model: CycleSRModel
 scale: 4
-gpu_ids: [5]
+gpu_ids: [0]
 
 metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
 
 datasets:
   test1:
-    name: 2017Track1
+    name: 2017Track2
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
   # test2:
   #   name: 2018Track2
   #   mode: PairedDataset

@@ -61,6 +61,7 @@ class DegSRModel(BaseModel):
         # define networks and load pretrained models
         nets_opt = opt["networks"]
         defined_network_names = list(nets_opt.keys())
+        print(f"why defined_network_names:{defined_network_names}, self.network_names:{self.network_names}")
         assert set(defined_network_names).issubset(set(self.network_names))
         
         for name in defined_network_names:
@@ -134,7 +135,7 @@ class DegSRModel(BaseModel):
         self.clip_grad_norm(["netDeg"], self.max_grad_norm)
         self.set_optimizer(names=["netDeg"], operation="step")
 
-        self.update_learning_rate(["netDeg"], step)
+        self.update_learning_rate(step, self.opt["train"]["warmup_iter"])
 
         ## update D
         if self.losses.get("lr_adv"):
@@ -151,7 +152,7 @@ class DegSRModel(BaseModel):
                 self.clip_grad_norm(["netD1"], self.max_grad_norm)
                 self.optimizers["netD1"].step()
         
-            self.update_learning_rate(["netD1"], step)
+            self.update_learning_rate(step, self.opt["train"]["warmup_iter"])
 
         return loss_dict
     
@@ -190,7 +191,7 @@ class DegSRModel(BaseModel):
         self.clip_grad_norm(["netSR"], self.max_grad_norm)
         self.set_optimizer(names=["netSR"], operation="step")
 
-        self.update_learning_rate(["netSR"], step)
+        self.update_learning_rate(step, self.opt["train"]["warmup_iter"])
 
         ## update D2
         if self.losses.get("sr_adv"):
@@ -207,7 +208,7 @@ class DegSRModel(BaseModel):
                 self.clip_grad_norm(["netD2"], self.max_grad_norm)
                 self.optimizers["netD2"].step()
 
-            self.update_learning_rate(["netD2"], step)
+            self.update_learning_rate(step, self.opt["train"]["warmup_iter"])
 
         return loss_dict
 
