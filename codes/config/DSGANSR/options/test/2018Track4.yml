@@ -5,7 +5,7 @@ model: DegSRModel
 scale: 4
 gpu_ids: [2]
 
-metrics: [best_psnr, best_ssim, lpips] 
+metrics: [best_psnr, best_ssim, lpips, niqe, piqe, brisque] 
 
 datasets:
   test1:

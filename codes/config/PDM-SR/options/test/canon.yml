@@ -1,0 +1,50 @@
+#### general settings
+name: canon
+use_tb_logger: false
+model: DegSRModel
+scale: 1
+gpu_ids: [1]
+
+metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
+
+datasets:
+  test1:
+    name: canon
+    mode: PairedDataset
+    data_type: lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/canon/val_lr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/canon/val_hr.lmdb
+
+
+#### network structures
+networks:
+  netDeg:
+    which_network: DegModel
+    setting:
+      scale: 1
+      nc_img: 3
+      kernel_opt: 
+        mix: false
+        spatial: false
+        nc: 64
+        nf: 64
+        nb: 16
+        body_k: 1
+        head_k: 1
+        ksize: 21
+        zero_init: true
+      noise_opt: ~
+    pretrain: 
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/canon/models/latest_netDeg.pth
+      strict_load: true
+
+  netSR:
+    which_network: EDSR
+    setting:
+      nf: 64
+      nb: 16
+      res_scale: 1
+      upscale: 1
+    pretrain: 
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/canon/models/latest_netSR.pth
+      strict_load: true

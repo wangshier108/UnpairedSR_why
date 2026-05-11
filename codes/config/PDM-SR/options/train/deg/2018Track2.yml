@@ -15,8 +15,8 @@ datasets:
     color: RGB
     ratios: [200, 200]
 
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_train/HR/x4_half.lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/x4_half.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2018/track2/deg_x4.lmdb
 
     use_shuffle: true
     workers_per_gpu: 6  # per GPU
@@ -32,8 +32,9 @@ datasets:
     data_type: lmdb
     color: RGB
 
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/valid_mini.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4_mini.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_mild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
+
 
 #### network structures
 networks:
@@ -65,7 +66,7 @@ networks:
       path: ~
       strict_load: true
 
-   netD1:
+  netD1:
     which_network: PatchGANDiscriminator
     setting:
       in_c: 3
@@ -121,5 +122,5 @@ train:
 #### logger
 logger:
   print_freq: 100
-  save_checkpoint_freq: !!float 5e3
+  save_checkpoint_freq: !!float 1e3
   

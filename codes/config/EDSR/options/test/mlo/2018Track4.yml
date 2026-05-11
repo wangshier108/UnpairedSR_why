@@ -1,5 +1,5 @@
 #### general settings
-name: 2018Track4
+name: mlo_2018Track4
 use_tb_logger: false
 model: SRModel
 scale: 4
@@ -9,7 +9,7 @@ metrics: [psnr, ssim, lpips, niqe, piqe, brisque]
 
 datasets:
   test1:
-    name: 2018Track4
+    name: mlo_2018Track4
     mode: PairedDataset
     data_type: lmdb
     dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_wild.lmdb
@@ -31,5 +31,5 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2018Track4_edsr_baseline/models/200000_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr_2018track4/models/sr_10000.pt
       strict_load: true

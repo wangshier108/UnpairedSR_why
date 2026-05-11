@@ -302,6 +302,7 @@ def setup_loaders(opt, logger):
     val_set = None
     val_loader = None
 
+    print("why:", opt['datasets'])
     for phase, dataset_opt in opt['datasets'].items():
         if phase == 'train':
             # Create two independent dataset instances to avoid shared internal state/iterators

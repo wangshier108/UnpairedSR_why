@@ -124,7 +124,7 @@ def main():
         util.mkdirs(
             (path for key, path in opt["path"].items() if not key == "experiments_root")
         )
-        os.system("rm ./log")
+        os.system("rm -rf ./log")
         os.symlink(os.path.join(opt["path"]["experiments_root"], ".."), "./log")
 
     if opt["dist"]:

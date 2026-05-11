@@ -1,5 +1,5 @@
 #### general settings
-name: mlo_stage1_deg
+name: mlo_stage1_deg_canon
 use_tb_logger: false
 scale: 4
 gpu_ids: [0]
@@ -16,8 +16,8 @@ datasets:
     mode: UnPairedDataset
     data_type: lmdb
     color: RGB
-    dataroot_src: /data/hanying/training/ntire2017/track2/deg/deg_x4.lmdb
-    dataroot_tgt: /data/hanying/training/half_hr.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/canon/deg/canon_lr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/canon/deg/canon_hr.lmdb
     use_shuffle: true
     workers_per_gpu: 4
     imgs_per_gpu: 16
@@ -31,8 +31,8 @@ datasets:
     mode: PairedDataset
     data_type: lmdb
     color: RGB
-    dataroot_src: /data/hanying/valation/ntire2017/track2/x4_valation.lmdb
-    dataroot_tgt: /data/hanying/valation/valation_hr.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/canon/val_lr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/canon/val_hr.lmdb
     use_shuffle: false
     workers_per_gpu: 2
     imgs_per_gpu: 4

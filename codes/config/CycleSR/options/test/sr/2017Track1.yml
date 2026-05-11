@@ -49,5 +49,5 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain:
-      path: log/CycleSR2017Track1/models/200000_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/CycleSR/CycleSR2017Track2/models/200000_netSR.pth
       strict_load: true

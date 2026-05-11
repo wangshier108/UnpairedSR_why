@@ -88,6 +88,7 @@ class PairedDataset(data.Dataset):
         img_src = util.read_img(self.src_env, src_path, resolution)
 
         if self.opt["phase"] == "train":
+        # if self.opt["phase"] == "train" or self.opt["phase"] == "val":
             H, W, C = img_src.shape
             assert (
                 cropped_src_size == cropped_tgt_size // scale

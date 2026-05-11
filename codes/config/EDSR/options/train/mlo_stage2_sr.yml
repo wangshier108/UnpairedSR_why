@@ -1,9 +1,9 @@
 #### general settings
-name: mlo_stage2_sr
+name: mlo_stage2_sr_cycle
 use_tb_logger: false
 model: DegSRModel
 scale: 4
-gpu_ids: [0]
+gpu_ids: [1,2]
 metrics: [psnr, ssim]
 
 #### datasets
@@ -16,9 +16,9 @@ datasets:
     data_type: lmdb
     color: RGB
     # LR: NTIRE2017 Track2 (use split 401-800)
-    dataroot_src: /data/hanying/training/ntire2017/track2/sr/x4_half.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2017/track2/deg/deg_x4.lmdb
     # HR: DIV2K HR split 1-400
-    dataroot_tgt: /data/hanying/training/half_hr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
     use_shuffle: true
     workers_per_gpu: 4
     imgs_per_gpu: 1
@@ -33,8 +33,9 @@ datasets:
     data_type: lmdb
     color: RGB
     # Paired validation set for arch optimization
-    dataroot_src: /data/hanying/valation/ntire2017/track2/x4_valation.lmdb
-    dataroot_tgt: /data/hanying/valation/valation_hr.lmdb
+    # dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
     use_shuffle: false
     workers_per_gpu: 2
     imgs_per_gpu: 1

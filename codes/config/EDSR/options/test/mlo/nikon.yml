@@ -1,0 +1,36 @@
+#### general settings
+name: canon_mlo
+use_tb_logger: false
+model: SRModel
+scale: 1
+gpu_ids: [1]
+
+metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
+
+datasets:
+  test1:
+    name: mlo_nikon
+    mode: PairedDataset
+    data_type: lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/nikon/nikon_lr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/nikon/nikon_hr.lmdb
+  # test5:
+  #   name: 2020Track1
+  #   mode: PairedDataset
+  #   data_type: lmdb
+  #   dataroot_src: /home/lzx/SRDatasets/NTIRE2020/track1/valid.lmdb
+  #   dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+
+#### network structures
+networks:
+  netSR:
+    which_network: EDSR
+    setting:
+      nb: 16
+      nf: 64
+      res_scale: 1
+      upscale: 1
+    pretrain: 
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr_nikon/models/sr_16000.pt
+      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_2000.pt
+      strict_load: true

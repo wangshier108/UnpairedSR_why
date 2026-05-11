@@ -1,1 +1,0 @@
-This repo currently only supports the test of [Real-ESRGAN](https://arxiv.org/abs/2107.10833). The training related codes may be added in the future. 

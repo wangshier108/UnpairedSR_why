@@ -3,7 +3,7 @@ name: 2017Track2_edsr_baseline
 use_tb_logger: false
 model: SRModel
 scale: 4
-gpu_ids: [1]
+gpu_ids: [0,1,2,3]
 
 metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
 
@@ -31,6 +31,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2017Track2_edsr_baseline/models/200000_netSR.pth
-      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_2000.pt
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr_hybrid/models/sr_5000.pt
+      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2017Track2_edsr_baseline/models/100000_netSR.pth
+      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr_nr/models/sr_12000.pt
       strict_load: true

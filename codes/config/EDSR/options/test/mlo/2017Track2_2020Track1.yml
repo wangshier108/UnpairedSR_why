@@ -31,6 +31,6 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_67000.pt
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_16000.pt
       # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_2000.pt
       strict_load: true

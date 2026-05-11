@@ -1,5 +1,5 @@
 #### general settings
-name: Bicubic_2018Track2
+name: 2018Track2_edsr_mlo
 use_tb_logger: false
 model: SRModel
 scale: 4
@@ -31,5 +31,5 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/2018Track2_edsr_baseline/models/200000_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr_2018track2/models/sr_1000.pt
       strict_load: true

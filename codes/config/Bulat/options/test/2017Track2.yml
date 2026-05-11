@@ -12,8 +12,8 @@ datasets:
     name: 2017Track2
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
 #### network structures
 networks:
@@ -25,7 +25,8 @@ networks:
       nb: 8
       zero_tail: true
     pretrain: 
-      path: log/2017Track2/models/latest_netG1.pth
+      # path: log/2017Track2/models/latest_netG1.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Bulat/2017Track2/models/latest_netDeg.pth
       strict_load: true
 
   netSR:
@@ -36,5 +37,6 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: log/2017Track2/models/latest_netSR.pth
+      # path: log/2017Track2/models/latest_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Bulat/2017Track2/models/latest_netSR.pth
       strict_load: true
