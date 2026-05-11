@@ -48,7 +48,7 @@ class TransModel(BaseModel):
         if self.is_train:
             train_opt = opt["train"]
             # setup loss, optimizers, schedulers
-            self.setup_train(train_opt["train"])
+            self.setup_train(train_opt)
 
             self.max_grad_norm = train_opt["max_grad_norm"]
             # buffer

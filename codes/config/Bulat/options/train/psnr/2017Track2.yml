@@ -15,8 +15,8 @@ datasets:
     color: RGB
     ratios: [200, 200]
 
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_train/HR/x4_half.lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/train_LR/x4_half.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2017/track2/sr/x4_half.lmdb
 
     use_shuffle: true
     workers_per_gpu: 4  # per GPU
@@ -32,8 +32,8 @@ datasets:
     data_type: lmdb
     color: RGB
 
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4_mini.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4_mini.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
 #### network structures
 networks:
@@ -56,7 +56,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
+      path: ~
       strict_load: true
 
   netD1:
@@ -72,7 +72,7 @@ networks:
 
 #### training settings: learning rate scheme, loss
 train:
-  resume_state: ~
+  resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Bulat/2017Track2/training_state/109500.state
   D_ratio: 1
   max_grad_norm: 50
   buffer_size: 16
@@ -102,7 +102,7 @@ train:
     default:
       type: Adam
       lr: !!float 2e-4
-    netG1: ~
+    netDeg: ~
     netSR: ~
     netD1: ~
    
@@ -121,5 +121,5 @@ train:
 #### logger
 logger:
   print_freq: 100
-  save_checkpoint_freq: !!float 5e3
+  save_checkpoint_freq: !!float 5e2
   

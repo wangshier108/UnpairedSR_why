@@ -1,0 +1,79 @@
+#### general settings
+name: mlo_stage1_deg_nikon
+use_tb_logger: false
+scale: 4
+gpu_ids: [0]
+
+#### datasets
+# Unpaired: src=LR bank, tgt=HR
+# Please set dataroot_src/dataroot_tgt to your LR-bank/HR folders or lmdb paths
+# src_size should be tgt_size/scale
+# data_type: img|lmdb
+
+datasets:
+  train:
+    name: deg_train
+    mode: UnPairedDataset
+    data_type: lmdb
+    color: RGB
+    dataroot_src: /home/liuxb/hanying/data/training/nikon/deg/nikon_lr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/nikon/deg/nikon_hr.lmdb
+    use_shuffle: true
+    workers_per_gpu: 4
+    imgs_per_gpu: 16
+    tgt_size: 256
+    src_size: 64
+    scale: 4
+    use_flip: true
+    use_rot: true
+  val:
+    name: deg_val
+    mode: PairedDataset
+    data_type: lmdb
+    color: RGB
+    dataroot_src: /home/liuxb/hanying/data/valation/nikon/nikon_lr.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/nikon/nikon_hr.lmdb
+    use_shuffle: false
+    workers_per_gpu: 2
+    imgs_per_gpu: 4
+    tgt_size: 256
+    src_size: 64
+    scale: 4
+    use_flip: false
+    use_rot: false
+
+#### dummy network/train (unused here but kept for completeness)
+networks: {}
+train:
+  resume_state: ~
+  manual_seed: 0
+  niter: 2000
+  warmup_iter: -1
+  val_freq: 1000
+  # optimizer settings
+  optimizers:
+    deg_w:
+      type: Adam
+      lr: !!float 1e-4
+    deg_a:
+      type: Adam
+      lr: !!float 1e-4
+    deg_d:
+      type: Adam
+      lr: !!float 5e-5
+      betas: [0.5, 0.999]
+  # loss weights
+  losses:
+    deg_l1:
+      type: L1Loss
+      weight: 1.0
+    deg_kreg:
+      weight: 0.1
+    deg_tv:
+      weight: 0.05
+    deg_gan:
+      weight: 0.01
+
+logger:
+  print_freq: 100
+  save_checkpoint_freq: 100

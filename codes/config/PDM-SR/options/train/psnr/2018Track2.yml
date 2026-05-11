@@ -3,7 +3,7 @@ name: 2018Track2_psnr_v2
 use_tb_logger: false
 model: DegSRModel
 scale: 4
-gpu_ids: [0]
+gpu_ids: [0,1,2,3]
 metrics: [best_psnr, best_ssim, lpips]
 
 #### datasets
@@ -15,8 +15,8 @@ datasets:
     color: RGB
     ratios: [200, 200]
 
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_train/HR/x4_half.lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/x4_half.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2018/track2/x4_half_lr_mild.lmdb
 
     use_shuffle: true
     workers_per_gpu: 4  # per GPU
@@ -32,8 +32,9 @@ datasets:
     data_type: lmdb
     color: RGB
 
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/valid_mini.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4_mini.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_mild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
+
 
 #### network structures
 networks:
@@ -53,7 +54,7 @@ networks:
         ksize: 21
         zero_init: true
       noise_opt: 
-        mix: true
+        mix: false
         nc: 3
         nf: 64
         nb: 16
@@ -62,7 +63,7 @@ networks:
         dim: 3
         zero_init: true
     pretrain: 
-      path: ~
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2018Track2_deg_mse10_mixfale/models/198000_netDeg.pth
       strict_load: true
 
   netSR:
@@ -73,12 +74,14 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
+      path: ~
+      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2018Track2_psnr_v2/models/4000_netSR.pth
       strict_load: true
 
 #### training settings: learning rate scheme, loss
 train:
   resume_state: ~
+  # resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2018Track2_psnr_v2/training_state/4000.state
   D_ratio: 1
   max_grad_norm: 50
   buffer_size: 0
@@ -111,4 +114,4 @@ train:
 #### logger
 logger:
   print_freq: 100
-  save_checkpoint_freq: !!float 5e3
+  save_checkpoint_freq: !!float 1e3

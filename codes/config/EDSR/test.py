@@ -3,6 +3,7 @@ import logging
 import os.path
 import sys
 import time
+import shutil
 from collections import OrderedDict, defaultdict
 
 import numpy as np
@@ -73,8 +74,12 @@ def main():
         (path for key, path in opt["path"].items() if not key == "experiments_root")
     )
 
-    os.system("rm ./result")
-    os.symlink(os.path.join(opt["path"]["results_root"], ".."), "./result")
+    result_link = "./result"
+    if os.path.islink(result_link) or os.path.isfile(result_link):
+        os.unlink(result_link)
+    elif os.path.isdir(result_link):
+        shutil.rmtree(result_link)
+    os.symlink(os.path.join(opt["path"]["results_root"], ".."), result_link)
 
     if opt["dist"]:
         mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, opt, args))

@@ -5,15 +5,15 @@ model: CinGANModel
 scale: 4
 gpu_ids: [0]
 
-metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
+metrics: [best_psnr, best_ssim, lpips, niqe, piqe, brisque] 
 
 datasets:
   test1:
-    name: 2017Track1
+    name: 2017Track2
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
   # test2:
   #   name: 2018Track2
   #   mode: PairedDataset
@@ -49,7 +49,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain:
-      path: log/CinGAN2017Track1/models/latest_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/CinGAN/CinGAN2017Track2/models/5000_netSR.pth
       strict_load: true
   
   netG1:
@@ -60,5 +60,6 @@ networks:
       zero_tail: true
       scale: 1
     pretrain:
-      path: log/CinGAN2017Track1/models/latest_netG1.pth
+      # path: log/CinGAN2017Track1/models/latest_netG1.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/CinGAN/CinGAN2017Track2/models/5000_netG1.pth
       strict_load: true

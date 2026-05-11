@@ -13,8 +13,20 @@ from utils import ProgressBar
 sys.path.append("../")
 
 # configurations
-img_folder = "/home/lzx/SRDatasets/DIV2K_train/HR/x4/*"
-lmdb_save_path = "/home/lzx/SRDatasets/DIV2K_train/HR/x4_new.lmdb"
+# img_folder = "/data/hanying/valation/ntire2018/track4/*"
+# lmdb_save_path = "/data/hanying/valation/ntire2018/val_lr_wild.lmdb"
+# img_folder = "/home/liuxb/hanying/data/training/bicubic401_800/*"
+# lmdb_save_path = "/home/liuxb/hanying/data/training/bicubic0_400.lmdb"
+# img_folder = "/home/liuxb/hanying/data/training/canon/deg/lr/*"
+# lmdb_save_path = "/home/liuxb/hanying/data/training/canon/deg/canon_lr.lmdb"
+# img_folder = "/home/liuxb/hanying/data/valation/canon/lr/*"
+# lmdb_save_path = "/home/liuxb/hanying/data/valation/canon/val_lr.lmdb"
+# img_folder = "/home/liuxb/hanying/data/valation/kernelGAN/val1_lr/*"
+# lmdb_save_path = "/home/liuxb/hanying/data/valation/kernelGAN/val1_lr.lmdb"
+# img_folder = "/home/liuxb/hanying/data/training/canon/sr/lr/*"
+# lmdb_save_path = "/home/liuxb/hanying/data/training/canon/sr/sr_lr.lmdb"
+img_folder = "/home/liuxb/hanying/data/valation/nikon/lr/*"
+lmdb_save_path = "/home/liuxb/hanying/data/valation/nikon/nikon_lr.lmdb"
 meta_info = {"name": "x4"}
 
 mode = (

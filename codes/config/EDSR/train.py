@@ -44,7 +44,7 @@ def parse_args():
     )
     parser.add_argument(
         "--dist-url",
-        default="tcp://127.0.0.1:23456",
+        default="tcp://127.0.0.1:23457",
         type=str,
         help="url used to set up distributed training",
     )
@@ -124,7 +124,7 @@ def main():
         util.mkdirs(
             (path for key, path in opt["path"].items() if not key == "experiments_root")
         )
-        os.system("rm ./log")
+        os.system("rm -rf ./log")
         os.symlink(os.path.join(opt["path"]["experiments_root"], ".."), "./log")
 
     if opt["dist"]:
@@ -334,25 +334,25 @@ def validate(model, dataset, dist_loader, opt, measure, epoch, current_step):
         visuals = model.get_current_visuals()
 
         # Save images for reference
-        img_name = val_data["src_path"][0].split("/")[-1].split(".")[0]
-        img_dir = os.path.join(opt["path"]["val_images"], img_name)
+        # img_name = val_data["src_path"][0].split("/")[-1].split(".")[0]
+        # img_dir = os.path.join(opt["path"]["val_images"], img_name)
 
-        util.mkdir(img_dir)
-        save_lr_path = os.path.join(img_dir, "{:s}_LR.png".format(img_name))
-        util.save_img(lr_img, save_lr_path)
+        # util.mkdir(img_dir)
+        # save_lr_path = os.path.join(img_dir, "{:s}_LR.png".format(img_name))
+        # util.save_img(lr_img, save_lr_path)
 
         sr_img = util.tensor2img(visuals["sr"])  # uint8
-        save_img_path = os.path.join(
-            img_dir, "{:s}_{:d}.png".format(img_name, current_step)
-        )
-        util.save_img(sr_img, save_img_path)
+        # save_img_path = os.path.join(
+        #     img_dir, "{:s}_{:d}.png".format(img_name, current_step)
+        # )
+        # util.save_img(sr_img, save_img_path)
 
-        if "fake_lr" in visuals.keys():
-            fake_lr_img = util.tensor2img(visuals["fake_lr"])
-            save_img_path = os.path.join(
-                img_dir, f"fake_lr_{current_step:d}.png"
-            )
-            util.save_img(fake_lr_img, save_img_path)
+        # if "fake_lr" in visuals.keys():
+        #     fake_lr_img = util.tensor2img(visuals["fake_lr"])
+        #     save_img_path = os.path.join(
+        #         img_dir, f"fake_lr_{current_step:d}.png"
+        #     )
+        #     util.save_img(fake_lr_img, save_img_path)
 
         # calculate scores
         crop_size = opt["scale"]

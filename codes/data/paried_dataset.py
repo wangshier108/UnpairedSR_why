@@ -79,6 +79,8 @@ class PairedDataset(data.Dataset):
 
         # get src image
         src_path = self.src_paths[index]
+        # print("why tgt_path:", tgt_path)
+        # print("why src_path:", src_path)
         if self.opt["data_type"] == "lmdb":
             resolution = [int(s) for s in self.src_sizes[index].split("_")]
         else:
@@ -86,6 +88,7 @@ class PairedDataset(data.Dataset):
         img_src = util.read_img(self.src_env, src_path, resolution)
 
         if self.opt["phase"] == "train":
+        # if self.opt["phase"] == "train" or self.opt["phase"] == "val":
             H, W, C = img_src.shape
             assert (
                 cropped_src_size == cropped_tgt_size // scale

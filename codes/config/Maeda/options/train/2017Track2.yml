@@ -3,7 +3,7 @@ name: 2017Track2
 use_tb_logger: false
 model: PseudoSupModel
 scale: 4
-gpu_ids: [1]
+gpu_ids: [0,1,2,3]
 metrics: [psnr, ssim, lpips]
 
 #### datasets
@@ -15,9 +15,9 @@ datasets:
     color: RGB
     ratios: [200, 200]
 
-    dataroot_ref_tgt: /home/lzx/SRDatasets/DIV2K_train/HR/x4_half.lmdb
-    dataroot_ref_src: /home/lzx/SRDatasets/DIV2K_train/BicLR/x4_half.lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/train_LR/x4_half.lmdb
+    dataroot_ref_tgt: /home/liuxb/hanying/data/training/half_hr.lmdb
+    dataroot_ref_src: /home/liuxb/hanying/data/training/bicubic0_400.lmdb
+    dataroot_src: /home/liuxb/hanying/data/training/ntire2017/track2/sr/x4_half.lmdb
 
     use_shuffle: true
     workers_per_gpu: 8  # per GPU
@@ -33,8 +33,8 @@ datasets:
     data_type: lmdb
     color: RGB
 
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4_mini.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4_mini.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
 
 #### network structures
@@ -47,7 +47,7 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/models/115000_netSR.pth
       strict_load: true
 
   netD3:
@@ -58,7 +58,7 @@ networks:
       nb: 3
       stride: 2
     pretrain:
-      path: ~
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/models/115000_netD3.pth
       strict_load: true
     
   #### network structures  
@@ -70,7 +70,7 @@ networks:
       zero_tail: true
       scale: 1
     pretrain: 
-      path: ~
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/models/115000_netG1.pth
       strict_load: true
 
   netD1:
@@ -81,7 +81,7 @@ networks:
       nb: 3
       stride: 2
     pretrain: 
-      path: ~
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/models/115000_netD1.pth
       strict_load: true
 
   netG2:
@@ -93,7 +93,7 @@ networks:
       zero_tail: true
       scale: 1
     pretrain: 
-      path: ~
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/models/115000_netG2.pth
       strict_load: true
     
   netD2:
@@ -104,12 +104,12 @@ networks:
       nb: 3
       stride: 2
     pretrain: 
-      path: ~
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/models/115000_netD2.pth
       strict_load: true
 
 #### training settings: learning rate scheme, loss
 train:
-  resume_state: ~
+  resume_state: /home/liuxb/hanying/work/UnpairedSR_why/experiments/Maeda/2017Track2/training_state/115000.state
   max_grad_norm: 50
 
   losses:
@@ -157,8 +157,8 @@ train:
   optimizers:
     default:
       type: Adam
-        lr: !!float 1e-4
-        betas: [0.9, 0.999]
+      lr: !!float 1e-4
+      betas: [0.9, 0.999]
     netSR: ~
     netG1: ~
     netG2: ~

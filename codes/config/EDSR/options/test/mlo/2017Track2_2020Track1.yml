@@ -1,0 +1,36 @@
+#### general settings
+name: 2017Track2_edsr_mlo
+use_tb_logger: false
+model: SRModel
+scale: 4
+gpu_ids: [0,1,2,3]
+
+metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
+
+datasets:
+  test1:
+    name: 2017Track2
+    mode: PairedDataset
+    data_type: lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
+  # test5:
+  #   name: 2020Track1
+  #   mode: PairedDataset
+  #   data_type: lmdb
+  #   dataroot_src: /home/lzx/SRDatasets/NTIRE2020/track1/valid.lmdb
+  #   dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+
+#### network structures
+networks:
+  netSR:
+    which_network: EDSR
+    setting:
+      nb: 16
+      nf: 64
+      res_scale: 1
+      upscale: 4
+    pretrain: 
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_16000.pt
+      # path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/EDSR/mlo_stage2_sr/models/sr_2000.pt
+      strict_load: true

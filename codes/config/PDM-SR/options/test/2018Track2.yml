@@ -3,7 +3,7 @@ name: 2018Track2_psnr
 use_tb_logger: false
 model: DegSRModel
 scale: 4
-gpu_ids: [5]
+gpu_ids: [2]
 
 metrics: [best_psnr, best_ssim, lpips, niqe, piqe, brisque] 
 
@@ -12,8 +12,8 @@ datasets:
     name: 2018Track2
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track2/valid.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_mild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
     
 #### network structures
 networks:
@@ -33,7 +33,7 @@ networks:
         ksize: 21
         zero_init: true
       noise_opt: 
-        mix: true
+        mix: false
         nc: 3
         nf: 64
         nb: 16
@@ -42,7 +42,7 @@ networks:
         dim: 3
         zero_init: true
     pretrain: 
-      path: log/2018Track2/2018Track2_deg/models/195000_netDeg.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2018Track2_deg_mse10_mixfale/models/199000_netDeg.pth
       strict_load: true
 
   netSR:
@@ -53,5 +53,5 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: log/2018Track2/2018Track2_psnr/models/latest_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2018Track2_psnr_v2/models/latest_netSR.pth
       strict_load: true

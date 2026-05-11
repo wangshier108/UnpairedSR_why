@@ -37,6 +37,7 @@ class BaseModel:
     def setup_train(self, train_opt):
         # define losses
         loss_opt = train_opt["losses"]
+        print("why loss_opt:", loss_opt)
         self.losses = self.build_losses(loss_opt)
 
         # build optmizers
@@ -89,6 +90,7 @@ class BaseModel:
         losses = {}
 
         defined_loss_names = list(loss_opt.keys())
+        print("why self.loss_names:", self.loss_names)
         assert set(defined_loss_names).issubset(set(self.loss_names))
 
         for name in defined_loss_names:
@@ -106,6 +108,7 @@ class BaseModel:
             default_optim = optim_opts.pop("default")
 
         defined_optimizer_names = list(optim_opts.keys())
+        print(f"why defined_optimizer_names: {defined_optimizer_names}, self.networks.keys(): {self.networks.keys()}")
         assert set(defined_optimizer_names).issubset(self.networks.keys())
 
         for name in defined_optimizer_names:

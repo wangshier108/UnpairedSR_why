@@ -1,1 +1,0 @@
-We use the same bicubic interpolation as that in matlab

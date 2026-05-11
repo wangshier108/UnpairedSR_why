@@ -3,20 +3,20 @@ name: 2018Track4
 use_tb_logger: false
 model: DegSRModel
 scale: 4
-gpu_ids: [6]
+gpu_ids: [2]
 
-metrics: [best_psnr, best_ssim, lpips] 
+metrics: [best_psnr, best_ssim, lpips, niqe, piqe, brisque] 
 
 datasets:
   test1:
-    name: 2017Track1
+    name: 2018Track4
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2018/track4/valid.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2018/val_lr_wild.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
 
 networks:
-  Encoder:
+  netDeg:
     which_network: Translator
     setting:
       nb: 16
@@ -24,10 +24,10 @@ networks:
       scale: 0.25
       zero_tail: true
     pretrain: 
-      path: log/2018Track4_deg/models/200000_Encoder.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/DSGANSR/2018Track4_deg/models/latest_netDeg.pth
       strict_load: true
 
-  Decoder:
+  netSR:
     which_network: EDSR
     setting:
       nf: 64
@@ -36,5 +36,5 @@ networks:
       upscale: 4
     pretrain: 
       # path: ../../../checkpoints/EDSR/edsr_baseline_x4-new.pt
-      path: log/2018Track4/models/latest_Decoder.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/DSGANSR/2018Track4/models/latest_netSR.pth
       strict_load: true

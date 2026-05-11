@@ -1,9 +1,9 @@
 #### general settings
-name: 2017Track1_percep
+name: 2017Track1_psnr
 use_tb_logger: false
 model: DegSRModel
 scale: 4
-gpu_ids: [1]
+gpu_ids: [2]
 
 metrics: [psnr, ssim, lpips, niqe, piqe, brisque] 
 
@@ -12,8 +12,9 @@ datasets:
     name: 2017Track1
     mode: PairedDataset
     data_type: lmdb
-    dataroot_src: /home/lzx/SRDatasets/NTIRE2017/valid_LR/x4.lmdb
-    dataroot_tgt: /home/lzx/SRDatasets/DIV2K_valid/HR/x4.lmdb
+    dataroot_src: /home/liuxb/hanying/data/valation/ntire2017/track2/x4_valation.lmdb
+    dataroot_tgt: /home/liuxb/hanying/data/valation/valation_hr.lmdb
+
 
 #### network structures
 networks:
@@ -34,7 +35,7 @@ networks:
         zero_init: true
       noise_opt: ~
     pretrain: 
-      path: log/2017Track1/2017Track1_deg_best/models/latest_netDeg.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2017Track2_psnr/models/100000_netDeg.pth
       strict_load: true
 
   netSR:
@@ -45,5 +46,5 @@ networks:
       res_scale: 1
       upscale: 4
     pretrain: 
-      path: log/2017Track1/2017Track1_percep_best/models/latest_netSR.pth
+      path: /home/liuxb/hanying/work/UnpairedSR_why/experiments/PDM-SR/2017Track2_psnr/models/100000_netSR.pth
       strict_load: true

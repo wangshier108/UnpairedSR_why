@@ -52,7 +52,9 @@ class DegSRModel(BaseModel):
             
         if self.is_train:
             # setup loss, optimizers, schedulers
-            self.setup_train(opt["train"])
+            train_opt = opt["train"]
+            self.setup_train(train_opt)
+            # self.setup_train(opt["train"])
 
             self.max_grad_norm = train_opt["max_grad_norm"]
             self.D_ratio = train_opt["D_ratio"]
